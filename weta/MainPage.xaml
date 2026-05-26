@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="weta.MainPage"
+             BackgroundColor="#90EE90">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="10" Spacing="10">
+
+            <Label Text="Wizyta u weterynarza"
+                   FontSize="28"
+                   BackgroundColor="#2E8B57"
+                   Padding="10" />
+
+            <Entry x:Name="owner1"
+                   Placeholder="Imie i nazwisko wlasciciela" />
+
+            <Label Text="Gatunek" />
+
+            <Picker x:Name="animalPicker"
+                    Title="Wybierz gatunek"
+                    SelectedIndexChanged="AnimalPicker_SelectedIndexChanged">
+
+                <Picker.Items>
+                    <x:String>Pies</x:String>
+                    <x:String>Kot</x:String>
+                    <x:String>Świnka morska</x:String>
+                </Picker.Items>
+
+            </Picker>
+
+            <HorizontalStackLayout>
+
+                <Label Text="Ile ma lat?" />
+
+                <Label x:Name="ageLabel"
+                       Text="0"
+                       Margin="10,0,0,0"/>
+
+            </HorizontalStackLayout>
+
+            <Slider x:Name="wiek"
+                    Minimum="0"
+                    Maximum="20"
+                    ValueChanged="wiek_ValueChanged" />
+
+            <Entry x:Name="cel"
+                   Placeholder="Cel wizyty" />
+
+            <TimePicker x:Name="visitTime"
+                        Time="16:00:00"/>
+
+            <Button Text="OK"
+                    Clicked="Button_Clicked" />
+
+            <Label x:Name="resultLabel"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
